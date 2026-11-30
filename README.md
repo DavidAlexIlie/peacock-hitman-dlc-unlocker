@@ -9,7 +9,7 @@ It uses the original Peacock release, checks its exact SHA-256, and applies 17 v
 1. Download and extract **Peacock-v8.11.0.zip** from the [official v8.11.0 release](https://github.com/thepeacockproject/Peacock/releases/tag/v8.11.0).
 2. Download this repository via **Code → Download ZIP** and extract it.
 3. Close Peacock and HITMAN. Drag the extracted Peacock folder onto **Install Mod.cmd**.
-4. Open Peacock's `options.ini` and set `updateChecking=false`, matching the tested configuration.
+4. Open Peacock's `options.ini` and set `updateChecking=false`.
 5. Run `Start Server.cmd` and `PeacockPatcher.exe` from the Peacock folder, then launch the game.
 
 The installer creates `chunk0.js.v8.11.0-original` before applying the mod. It checks every patch and the final output hash. To uninstall, close Peacock and replace `chunk0.js` with that backup. The installer will refuse to patch a different release or a previously modified bundle.
