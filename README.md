@@ -12,7 +12,8 @@ It uses the original Peacock release, checks its exact SHA-256, and applies 17 v
 4. Open Peacock's `options.ini` and set `updateChecking=false`.
 5. Run `Start Server.cmd` and `PeacockPatcher.exe` from the Peacock folder, then launch the game.
 
-The installer creates `chunk0.js.v8.11.0-original` before applying the mod. It checks every patch and the final output hash. To uninstall, close Peacock and replace `chunk0.js` with that backup. The installer will refuse to patch a different release or a previously modified bundle.
+The installer creates `chunk0.js.v8.11.0-original` before applying the mod.
+To uninstall, close Peacock and replace `chunk0.js` with that backup. The installer will refuse to patch a different release or a previously modified bundle.
 
 Alternatively, run `node install.cjs "C:\\path\\to\\Peacock-v8.11.0"` with Node.js 22.
 
