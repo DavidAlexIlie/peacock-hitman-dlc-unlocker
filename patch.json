@@ -1,0 +1,109 @@
+{
+  "sourceVersion": "8.11.0",
+  "sourceSha256": "327d5f9c610266c6f49400b0098f4e3b22cc6372499fef0919ebf04f587ede7d",
+  "outputSha256": "c72449b6abace1a51b4f021f1f42d283bd85a8b0a2130f5dc1e5f8babed19c2d",
+  "edits": [
+    {
+      "label": "Mod version marker",
+      "offset": 7490647,
+      "old": "\"8.11.0\"",
+      "new": "\"8.11.0-crack\""
+    },
+    {
+      "label": "OfficialServerAuth._initiallyAuthenticate",
+      "offset": 7607763,
+      "old": "{try{const t=await this._firstTimeObtainData(e),a=(0,zm.decode)(t.access_token);this._usableToken=t.access_token,this._refreshToken=t.refresh_token,this.profileId=a.unique_name,this.initialized=!0}catch(e){fp(e)}}",
+      "new": "{try{iu(\"debug\",\"Skip authenticate with official servers.\"),this.initialized=!0}catch(e){fp(e)}}"
+    },
+    {
+      "label": "OfficialServerAuth._doRefresh",
+      "offset": 7608224,
+      "old": "{const e=`grant_type=refresh_token&refresh_token=${this._refreshToken}&authcode=${this._gameAuthToken}`,t=(await Rm(\"https://auth.hitman.io/oauth/token\",{headers:{...this._headers,Authorization:`bearer ${this._usableToken}`},data:e})).data;this._usableToken=t.access_token,this._refreshToken=t.refresh_token,this.initialized=!0}",
+      "new": "{this._refreshToken,this._gameAuthToken;iu(\"debug\",\"Skip reauthenticate with official servers.\"),this.initialized=!0}"
+    },
+    {
+      "label": "Add Steam entitlement list and demo app ID",
+      "offset": 7756544,
+      "old": "",
+      "new": "var __peacockModH3SteamEntitlements=[\"1659040\",\"1829580\",\"1829581\",\"1829582\",\"1829583\",\"1829584\",\"1829585\",\"1829586\",\"1829587\",\"1829590\",\"1829591\",\"1829592\",\"1829593\",\"1829594\",\"1829595\",\"1829596\",\"1829600\",\"1829601\",\"1829602\",\"1829603\",\"1829604\",\"1829605\",\"1843460\",\"2184790\",\"2184791\",\"2475260\",\"2828470\",\"2973650\",\"3110360\",\"3254350\",\"3711140\",\"3957470\",\"4097630\",\"4328240\",\"4542910\",\"4621250\",\"4911210\",\"4944070\"],__peacockModSteamDemo=\"1847520\";"
+    },
+    {
+      "label": "Export new platform constants",
+      "offset": 7756550,
+      "old": "",
+      "new": "H3_STEAM_ENTITLEMENTS:()=>__peacockModH3SteamEntitlements,STEAM_NAMESPACE_2021_DEMO:()=>__peacockModSteamDemo,"
+    },
+    {
+      "label": "Add Epic base entitlement; retain v8.11.0 DLC entries",
+      "offset": 7756866,
+      "old": "",
+      "new": "\"ed55aa5edc5941de92fd7f64de415793\","
+    },
+    {
+      "label": "getEpicEntitlements",
+      "offset": 7759066,
+      "old": "{const i=new Set,r=await async function(i){const r={headers:{}};r.headers.Authorization=`bearer ${a}`;const s=`https://api.epicgames.dev/epic/ecom/v1/platforms/EPIC/identities/${t}/ownership?nsCatalogItemId=${i.map((t=>`${e}:${t}`)).join(\"&nsCatalogItemId=\")}`;let o=[];try{o=(await Rm(s,r)).data}catch(e){iu(\"error\",e instanceof Pm?`Failed to get entitlements from Epic: got ${e.response?.status} ${e.response?.statusText}.`:`Failed to get entitlements from Epic: ${JSON.stringify(e)}.`)}return o}(TT);if(r)for(const e of r)e.owned&&i.add(e.itemId);return Array.from(i)}",
+      "new": "{return TT}"
+    },
+    {
+      "label": "Controller._officialFetchContract",
+      "offset": 7803439,
+      "old": "{const i=Fu(t),r=ag.get(a);if(!r)return void iu(\"warn\",`No authentication for user ${a}!`);const s=await r._useService(`https://${i}.hitman.io/profiles/page/LookupContractPublicId?publicid=${e}`,!0),o=s.data.data?.Contract;return o||void 0}",
+      "new": "{Fu(t);const i=ag.get(a);i?iu(\"info\",\"Skip look-up contract's id from official servers.\"):iu(\"warn\",`No authentication for user ${a}!`)}"
+    },
+    {
+      "label": "EpicH3Strategy.get",
+      "offset": 7807350,
+      "old": "{return await MT(LT,t,e)}",
+      "new": "{return await MT()}"
+    },
+    {
+      "label": "SteamStrategy.get",
+      "offset": 7809313,
+      "old": "{if(!this.isValid)return[];const i=Rp(Buffer.from(e,\"hex\"));if(!i?.valid)return iu(\"warn\",\"Invalid ticket.\",\"SteamStrategy\"),[];if(Oh.has(i.hash))return i.dlc.unshift(i.appId),i.dlc;const r=Au(\"steamAuthenticationMethod\"),s=await(\"BACKEND\"===r?this._getFromBackend(e,t):this._getFromSteam(e,i,t));return s.success?s.steamId!==a?(iu(\"warn\",`Encountered mismatched SteamID when validating authentication token! Expected: ${a}, Got: ${s.steamId}`,\"SteamStrategy\"),[]):(Oh.add(i.hash),s.entitlements):(iu(\"warn\",`Failed to get entitlements from ${r.split(\"_\")[0]}. Code: ${s.code}, Error: ${s.error} `,\"SteamStrategy\"),[])}",
+      "new": "{return __peacockModH3SteamEntitlements}"
+    },
+    {
+      "label": "IOIStrategy.get",
+      "offset": 7810034,
+      "old": "{if(!ag.has(e))return iu(\"error\",`No user data found for ${e}.`),[];const t=ag.get(e);let a;try{a=await(t?._useService(`https://${this._remoteService}.hitman.io/authentication/api/userchannel/ProfileService/GetPlatformEntitlements`,!1,{issuerId:this._issuerId}))}catch(e){iu(\"error\",e instanceof Pm?`Failed to get entitlements from Steam: got ${e.response?.status} ${e.response?.statusText}.`:`Failed to get entitlements from Steam: ${JSON.stringify(e)}.`)}return a?.data||[]}",
+      "new": "{return __peacockModH3SteamEntitlements}"
+    },
+    {
+      "label": "officialSearchContract",
+      "offset": 7834874,
+      "old": "{const r=Fu(t),s=ag.get(e);if(!s)return void iu(\"warn\",`No authentication for user ${e}!`);const o=await s._useService(0===i?`https://${r}.hitman.io/profiles/page/ContractSearch?sorting=`:`https://${r}.hitman.io/profiles/page/ContractSearchPaginate?page=${i}&sorting=`,!1,a);for(const e of o.data.data.Data.Contracts){const t=e.UserCentricContract.Contract;Eh.fetchedContracts.set(t.Metadata.Id,t)}return bh(o.data.data.Data.Contracts.map((e=>e.UserCentricContract.Contract.Metadata.PublicId)).filter(Boolean),t),o.data.data}",
+      "new": "{Fu(t);const r=ag.get(e);r?iu(\"info\",\"Skip search contracts from official servers.\"):iu(\"warn\",`No authentication for user ${e}!`)}"
+    },
+    {
+      "label": "HitsCategoryService.fetchFromOfficial",
+      "offset": 7868589,
+      "old": "{const r=Fu(a),s=ag.get(i);if(!s)return void iu(\"warn\",`No authentication for user ${i}!`);const o=await s._useService(`https://${r}.hitman.io/profiles/page/HitsCategory?page=${t}&type=${e}&mode=dataonly`,!0),n=o.data.data.Data.Hits;bh(n.map((e=>e.UserCentricContract.Contract.Metadata.PublicId)).filter(Boolean),a);const c=w_(i,a),l=c?.Extensions.PeacockPlayedContracts,d=c?.Extensions.PeacockFavoriteContracts;for(const e of n)Object.keys(l).includes(e.Id)?(e.UserCentricContract.Data.LastPlayedAt=new Date(l[e.Id].LastPlayedAt||0).toISOString(),e.UserCentricContract.Data.Completed=l[e.Id].Completed):(delete e.UserCentricContract.Data.LastPlayedAt,e.UserCentricContract.Data.Completed=!1),e.UserCentricContract.Data.PlaylistData&&(e.UserCentricContract.Data.PlaylistData.IsAdded=d.includes(e.Id)),Eh.contracts.has(e.UserCentricContract.Contract.Metadata.Id)||await Eh.commitNewContract(e.UserCentricContract.Contract);return o.data.data}",
+      "new": "{Fu(a);const r=ag.get(i);r?iu(\"info\",`Skip fetch ${e} from official servers.`):iu(\"warn\",`No authentication for user ${i}!`)}"
+    },
+    {
+      "label": "Remove unused page-zero argument from contract search",
+      "offset": 7893371,
+      "old": ",0",
+      "new": ""
+    },
+    {
+      "label": "Treat Steam demo as H3 in OAuth",
+      "offset": 7899239,
+      "old": "o===RT",
+      "new": "o===__peacockModSteamDemo||o===RT"
+    },
+    {
+      "label": "Accept Steam demo in audience/server-version routing",
+      "offset": 8326663,
+      "old": "",
+      "new": "case __peacockModSteamDemo:"
+    },
+    {
+      "label": "Accept Steam demo in audience/server-version routing",
+      "offset": 8328997,
+      "old": "",
+      "new": "case __peacockModSteamDemo:"
+    }
+  ]
+}

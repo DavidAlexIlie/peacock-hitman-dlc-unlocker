@@ -1,0 +1,10 @@
+# Personal game progress and local Peacock installations
+userdata/
+contractSessions/
+contracts/
+logs/
+images/
+plugins/
+Peacock-v*/
+*.v8.11.0-original
+*.mod-install.tmp
