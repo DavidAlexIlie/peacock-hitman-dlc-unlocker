@@ -32,5 +32,3 @@ Do not upload your `userdata`, `contractSessions`, or `logs` to a public reposit
 ## Source and licenses
 
 Peacock is licensed under the [GNU Affero General Public License v3](LICENSE). The exact upstream source corresponding to v8.11.0 is [tag v8.11.0, commit 3bc518cba4be09f0bcf9a13c2dfe603e9333476e](https://github.com/thepeacockproject/Peacock/tree/3bc518cba4be09f0bcf9a13c2dfe603e9333476e); its build scripts and instructions are in that source tree. The mod's actual changes to the distributed bundle are recorded in [patch.json](patch.json), with the application script in [install.cjs](install.cjs). `THIRDPARTYNOTICES.txt` preserves the notices from the supplied upstream distribution; other upstream components may carry their own notices.
-
-The earlier v8.9.1 mod's original author and source are unknown. This port reproduces its observed behavior. It has not been rebuilt from modified TypeScript, and the precise corresponding-source obligations for distribution of this generated-bundle patch have not been independently reviewed.
