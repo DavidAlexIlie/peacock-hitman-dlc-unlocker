@@ -8,7 +8,7 @@ It uses the original Peacock release, checks its exact SHA-256, and applies 17 v
 
 1. Download and extract **Peacock-v8.11.0.zip** from the [official v8.11.0 release](https://github.com/thepeacockproject/Peacock/releases/tag/v8.11.0).
 2. Download this repository via **Code → Download ZIP** and extract it.
-3. Close Peacock and HITMAN. Drag the extracted Peacock folder (the folder containing `chunk0.js` and `nodedist`) onto **Install Mod.cmd**. The official release's bundled Node.js runs the installer.
+3. Close Peacock and HITMAN. Drag the extracted Peacock folder onto **Install Mod.cmd**.
 4. Open Peacock's `options.ini` and set `updateChecking=false`, matching the tested configuration.
 5. Run `Start Server.cmd` and `PeacockPatcher.exe` from the Peacock folder, then launch the game.
 
